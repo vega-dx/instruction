@@ -1,4 +1,4 @@
-use super::{Instruction, Opcode, DisplayFormat, Register};
+use super::{DisplayFormat, Instruction, Opcode, Register};
 
 impl super::Instruction {
     #[must_use]
@@ -18,7 +18,7 @@ impl super::Instruction {
     }
 
     fn parse_imm12(word: u32) -> i32 {
-        i32::try_from(word).unwrap() >> 20
+        word.cast_signed() >> 20
     }
 
     fn decode_addi(word: u32) -> Self {
