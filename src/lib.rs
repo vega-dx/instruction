@@ -2,6 +2,9 @@ mod decode;
 mod opcode;
 mod register;
 
+#[cfg(test)]
+mod tests;
+
 use std::fmt::Display;
 
 use opcode::Opcode;
@@ -14,6 +17,7 @@ enum DisplayFormat {
 
 #[derive(Debug)]
 pub struct Instruction {
+    #[expect(dead_code, reason = "only used for debug")]
     raw: u32,
     pub opcode: Opcode,
     print_format: DisplayFormat,
@@ -33,16 +37,5 @@ impl Display for Instruction {
                 self.imm.unwrap()
             )),
         }
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn it_works() {
-        let instruction = Instruction::decode(0xFD658513).unwrap();
-        println!("{instruction} {instruction:?}");
     }
 }

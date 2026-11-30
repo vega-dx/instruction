@@ -43,7 +43,7 @@ impl TryFrom<u32> for Register {
 
     fn try_from(value: u32) -> Result<Self, Self::Error> {
         if value < 32 {
-            Ok(unsafe { std::mem::transmute::<u8, Register>(value as u8) })
+            Ok(unsafe { std::mem::transmute::<u8, Register>(u8::try_from(value).unwrap()) })
         } else {
             Err(anyhow!("Register value {value} out of range"))
         }

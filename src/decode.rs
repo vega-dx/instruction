@@ -1,6 +1,7 @@
 use super::{Instruction, Opcode, DisplayFormat, Register};
 
 impl super::Instruction {
+    #[must_use]
     pub fn decode(word: u32) -> Option<Self> {
         match word & 0x707f {
             0x13 => Some(Instruction::decode_addi(word)),
@@ -17,7 +18,7 @@ impl super::Instruction {
     }
 
     fn parse_imm12(word: u32) -> i32 {
-        (word as i32) >> 20
+        i32::try_from(word).unwrap() >> 20
     }
 
     fn decode_addi(word: u32) -> Self {
