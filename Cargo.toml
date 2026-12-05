@@ -11,3 +11,4 @@ anyhow = "1"
 
 [dev-dependencies]
 assemble = { path = "../assemble" }
+macros = { path = "macros" }
