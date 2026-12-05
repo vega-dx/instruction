@@ -8,7 +8,8 @@ pedantic = "warn"
 
 [dependencies]
 anyhow = "1"
+macros = { path = "macros" }
+types = { path = "types" }
 
 [dev-dependencies]
 assemble = { path = "../assemble" }
-macros = { path = "macros" }

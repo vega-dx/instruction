@@ -1,0 +1,36 @@
+use proc_macro2::TokenStream;
+use quote::quote;
+
+#[derive(Debug)]
+pub enum DisplayFormat {
+    Invalid,
+    RdImmOfRs1,
+    RdRs1Imm,
+}
+
+impl Default for DisplayFormat {
+    fn default() -> Self {
+        Self::Invalid
+    }
+}
+
+impl DisplayFormat {
+    #[must_use]
+    pub fn from_assembly(assembly: &str) -> Self {
+        match assembly {
+            "rd , imm12 (rs1)" => Self::RdImmOfRs1,
+            "rd , rs1 , imm12" => Self::RdRs1Imm,
+            _ => panic!("unknown DisplayFormat '{assembly}'"),
+        }
+    }
+}
+
+impl quote::ToTokens for DisplayFormat {
+    fn to_tokens(&self, tokens: &mut TokenStream) {
+        match self {
+            Self::Invalid => panic!("invalid display format"),
+            Self::RdImmOfRs1 => tokens.extend(quote!(DisplayFormat::RdImmOfRs1)),
+            Self::RdRs1Imm => tokens.extend(quote!(DisplayFormat::RdRs1Imm)),
+        }
+    }
+}

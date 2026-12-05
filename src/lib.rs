@@ -1,5 +1,4 @@
 mod decode;
-mod opcode;
 mod register;
 
 #[cfg(test)]
@@ -7,29 +6,26 @@ mod tests;
 
 use std::fmt::Display;
 
-use opcode::Opcode;
+use decode::Opcode;
 use register::Register;
+pub use types::DisplayFormat;
 
-#[derive(Debug)]
-enum DisplayFormat {
-    RdImmOfRs1,
-    RdRs1Imm,
-}
-
-#[derive(Debug)]
+#[derive(Debug, Default)]
 pub struct Instruction {
     #[expect(dead_code, reason = "only used for debug")]
     raw: u32,
     pub opcode: Opcode,
-    print_format: DisplayFormat,
+    display_format: DisplayFormat,
     pub rd: Option<Register>,
     pub rs1: Option<Register>,
+    pub rs2: Option<Register>,
     pub imm: Option<i32>,
 }
 
 impl Display for Instruction {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self.print_format {
+        match self.display_format {
+            DisplayFormat::Invalid => panic!("invalid display format"),
             DisplayFormat::RdImmOfRs1 => f.write_fmt(format_args!(
                 "{} {}, {}({})",
                 self.opcode,
