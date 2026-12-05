@@ -29,6 +29,15 @@ fn lh() {
 }
 
 #[test]
+fn lhu() {
+    let raw = assemble!(
+        lhu a0, 42(a1);
+    )[0];
+    let instruction = Instruction::decode(raw).unwrap();
+    assert_eq!(instruction.to_string(), "lhu a0, 42(a1)");
+}
+
+#[test]
 fn lw() {
     let raw = assemble!(
         lw a0, 42(a1);

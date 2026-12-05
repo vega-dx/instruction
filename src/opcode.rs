@@ -5,6 +5,7 @@ pub enum Opcode {
     Addi,
     Ld,
     Lh,
+    Lhu,
     Lw,
     Lwu,
 }
@@ -15,6 +16,7 @@ impl Display for Opcode {
             Self::Addi => f.write_str("addi"),
             Self::Ld => f.write_str("ld"),
             Self::Lh => f.write_str("lh"),
+            Self::Lhu => f.write_str("lhu"),
             Self::Lw => f.write_str("lw"),
             Self::Lwu => f.write_str("lwu"),
         }
