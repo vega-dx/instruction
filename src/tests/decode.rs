@@ -11,6 +11,15 @@ fn addi() {
 }
 
 #[test]
+fn lb() {
+    let raw = assemble!(
+        lb a0, 42(a1);
+    )[0];
+    let instruction = Instruction::decode(raw).unwrap();
+    assert_eq!(instruction.to_string(), "lb a0, 42(a1)");
+}
+
+#[test]
 fn ld() {
     let raw = assemble!(
         ld a0, 42(a1);
