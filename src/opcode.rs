@@ -4,6 +4,7 @@ use std::fmt::Display;
 pub enum Opcode {
     Addi,
     Ld,
+    Lw,
 }
 
 impl Display for Opcode {
@@ -11,6 +12,7 @@ impl Display for Opcode {
         match self {
             Self::Addi => f.write_str("addi"),
             Self::Ld => f.write_str("ld"),
+            Self::Lw => f.write_str("lw"),
         }
     }
 }

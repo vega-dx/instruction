@@ -2,45 +2,57 @@ use super::{DisplayFormat, Instruction, Opcode, Register};
 
 impl super::Instruction {
     #[must_use]
-    pub fn decode(word: u32) -> Option<Self> {
-        match word & 0x707f {
-            0x0013 => Some(Instruction::decode_addi(word)),
-            0x3003 => Some(Instruction::decode_ld(word)),
+    pub fn decode(raw: u32) -> Option<Self> {
+        match raw & 0x707f {
+            0x0013 => Some(Instruction::decode_addi(raw)),
+            0x2003 => Some(Instruction::decode_lw(raw)),
+            0x3003 => Some(Instruction::decode_ld(raw)),
             _ => None,
         }
     }
 
-    fn parse_rd(word: u32) -> Register {
-        Register::try_from((word >> 7) & 0x1Fu32).unwrap()
+    fn parse_rd(raw: u32) -> Register {
+        Register::try_from((raw >> 7) & 0x1Fu32).unwrap()
     }
 
-    fn parse_rs1(word: u32) -> Register {
-        Register::try_from((word >> 15) & 0x1Fu32).unwrap()
+    fn parse_rs1(raw: u32) -> Register {
+        Register::try_from((raw >> 15) & 0x1Fu32).unwrap()
     }
 
-    fn parse_imm12(word: u32) -> i32 {
-        word.cast_signed() >> 20
+    fn parse_imm12(raw: u32) -> i32 {
+        raw.cast_signed() >> 20
     }
 
-    fn decode_addi(word: u32) -> Self {
+    fn decode_addi(raw: u32) -> Self {
         Self {
-            raw: word,
+            raw,
             opcode: Opcode::Addi,
             print_format: DisplayFormat::RdRs1Imm,
-            rd: Some(Self::parse_rd(word)),
-            rs1: Some(Self::parse_rs1(word)),
-            imm: Some(Self::parse_imm12(word)),
+            rd: Some(Self::parse_rd(raw)),
+            rs1: Some(Self::parse_rs1(raw)),
+            imm: Some(Self::parse_imm12(raw)),
         }
     }
 
-    fn decode_ld(word: u32) -> Self {
+    fn decode_ld(raw: u32) -> Self {
         Self {
-            raw: word,
+            raw,
             opcode: Opcode::Ld,
             print_format: DisplayFormat::RdImmOfRs1,
-            rd: Some(Self::parse_rd(word)),
-            rs1: Some(Self::parse_rs1(word)),
-            imm: Some(Self::parse_imm12(word)),
+            rd: Some(Self::parse_rd(raw)),
+            rs1: Some(Self::parse_rs1(raw)),
+            imm: Some(Self::parse_imm12(raw)),
+        }
+    }
+
+    fn decode_lw(raw: u32) -> Self {
+        Self {
+            raw,
+            opcode: Opcode::Lw,
+            print_format: DisplayFormat::RdImmOfRs1,
+            rd: Some(Self::parse_rd(raw)),
+            rs1: Some(Self::parse_rs1(raw)),
+            imm: Some(Self::parse_imm12(raw)),
         }
     }
 }
