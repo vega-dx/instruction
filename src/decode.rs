@@ -5,6 +5,7 @@ impl super::Instruction {
     pub fn decode(raw: u32) -> Option<Self> {
         match raw & 0x707f {
             0x0013 => Some(Instruction::decode_addi(raw)),
+            0x1003 => Some(Instruction::decode_lh(raw)),
             0x2003 => Some(Instruction::decode_lw(raw)),
             0x3003 => Some(Instruction::decode_ld(raw)),
             0x6003 => Some(Instruction::decode_lwu(raw)),
@@ -39,6 +40,17 @@ impl super::Instruction {
         Self {
             raw,
             opcode: Opcode::Ld,
+            print_format: DisplayFormat::RdImmOfRs1,
+            rd: Some(Self::parse_rd(raw)),
+            rs1: Some(Self::parse_rs1(raw)),
+            imm: Some(Self::parse_imm12(raw)),
+        }
+    }
+
+    fn decode_lh(raw: u32) -> Self {
+        Self {
+            raw,
+            opcode: Opcode::Lh,
             print_format: DisplayFormat::RdImmOfRs1,
             rd: Some(Self::parse_rd(raw)),
             rs1: Some(Self::parse_rs1(raw)),
