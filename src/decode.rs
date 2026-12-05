@@ -4,7 +4,8 @@ impl super::Instruction {
     #[must_use]
     pub fn decode(word: u32) -> Option<Self> {
         match word & 0x707f {
-            0x13 => Some(Instruction::decode_addi(word)),
+            0x0013 => Some(Instruction::decode_addi(word)),
+            0x3003 => Some(Instruction::decode_ld(word)),
             _ => None,
         }
     }
@@ -26,6 +27,17 @@ impl super::Instruction {
             raw: word,
             opcode: Opcode::Addi,
             print_format: DisplayFormat::RdRs1Imm,
+            rd: Some(Self::parse_rd(word)),
+            rs1: Some(Self::parse_rs1(word)),
+            imm: Some(Self::parse_imm12(word)),
+        }
+    }
+
+    fn decode_ld(word: u32) -> Self {
+        Self {
+            raw: word,
+            opcode: Opcode::Ld,
+            print_format: DisplayFormat::RdImmOfRs1,
             rd: Some(Self::parse_rd(word)),
             rs1: Some(Self::parse_rs1(word)),
             imm: Some(Self::parse_imm12(word)),

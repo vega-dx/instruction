@@ -9,3 +9,12 @@ fn addi() {
     let instruction = Instruction::decode(word).unwrap();
     assert_eq!(instruction.to_string(), "addi a0, a1, -42");
 }
+
+#[test]
+fn ld() {
+    let word = assemble!(
+        ld a0, 42(a1);
+    )[0];
+    let instruction = Instruction::decode(word).unwrap();
+    assert_eq!(instruction.to_string(), "ld a0, 42(a1)");
+}
