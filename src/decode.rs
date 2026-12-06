@@ -3,8 +3,10 @@ use macros::instructions;
 
 instructions!(
     0x707f, 0x0003, lb rd, imm12(rs1);
+    0x707f, 0x0023, sb rs2, imm12split(rs1);
     0x707f, 0x0013, addi rd, rs1, imm12;
     0x707f, 0x1003, lh rd, imm12(rs1);
+    0x707f, 0x1023, sh rs2, imm12split(rs1);
     0x707f, 0x2003, lw rd, imm12(rs1);
     0x707f, 0x2023, sw rs2, imm12split(rs1);
     0x707f, 0x3003, ld rd, imm12(rs1);
