@@ -6,6 +6,7 @@ pub enum DisplayFormat {
     Invalid,
     RdImmOfRs1,
     RdRs1Imm,
+    Rs2ImmOfRs1,
 }
 
 impl Default for DisplayFormat {
@@ -20,6 +21,7 @@ impl DisplayFormat {
         match assembly {
             "rd , imm12 (rs1)" => Self::RdImmOfRs1,
             "rd , rs1 , imm12" => Self::RdRs1Imm,
+            "rs2 , imm12split (rs1)" => Self::Rs2ImmOfRs1,
             _ => panic!("unknown DisplayFormat '{assembly}'"),
         }
     }
@@ -31,6 +33,7 @@ impl quote::ToTokens for DisplayFormat {
             Self::Invalid => panic!("invalid display format"),
             Self::RdImmOfRs1 => tokens.extend(quote!(DisplayFormat::RdImmOfRs1)),
             Self::RdRs1Imm => tokens.extend(quote!(DisplayFormat::RdRs1Imm)),
+            Self::Rs2ImmOfRs1 => tokens.extend(quote!(DisplayFormat::Rs2ImmOfRs1)),
         }
     }
 }

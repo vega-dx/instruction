@@ -45,6 +45,7 @@ pub fn instructions(stream: TokenStream) -> TokenStream {
 
         let mut has_rd = false;
         let mut has_rs1 = false;
+        let mut has_rs2 = false;
         let mut immediate = None;
 
         let mut operands = Vec::new();
@@ -61,12 +62,23 @@ pub fn instructions(stream: TokenStream) -> TokenStream {
                     has_rs1 = true;
                     operands.push(quote!(rs1: Some(Self::parse_rs1(raw)),));
                 }
+                "rs2" => {
+                    assert!(!has_rs2, "multiple rs2 detected");
+                    has_rs2 = true;
+                    operands.push(quote!(rs2: Some(Self::parse_rs2(raw)),));
+                }
                 "imm12" => {
                     assert!(immediate.is_none(), "multiple immediate types detected");
                     immediate = Some(ImmediateType::Imm12);
                     operands.push(quote!(imm: Some(Self::parse_imm12(raw)),));
                 }
-                _ => (),
+                "imm12split" => {
+                    assert!(immediate.is_none(), "multiple immediate types detected");
+                    immediate = Some(ImmediateType::Imm12);
+                    operands.push(quote!(imm: Some(Self::parse_imm12split(raw)),));
+                }
+                "," => (),
+                _ => panic!("unhandled token {}", token.to_string()),
             }
         }
 
