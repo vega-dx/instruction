@@ -11,3 +11,4 @@ round_trip_instruction!(lhu a0, 42(a1));
 round_trip_instruction!(lw a0, 42(a1));
 round_trip_instruction!(lwu a0, 42(a1));
 round_trip_instruction!(sd a1, -42(a0));
+round_trip_instruction!(sw a1, 42(a0));
