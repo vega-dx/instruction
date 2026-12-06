@@ -2,6 +2,7 @@ use crate::*;
 use assemble::assemble;
 use macros::round_trip_instruction;
 
+round_trip_instruction!(add a0, a1, a2);
 round_trip_instruction!(addi a0, a1, -42);
 round_trip_instruction!(lb a0, 42(a1));
 round_trip_instruction!(lbu a0, 42(a1));

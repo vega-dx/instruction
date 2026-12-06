@@ -38,14 +38,21 @@ impl Display for Instruction {
                 self.opcode,
                 self.rd.unwrap(),
                 self.rs1.unwrap(),
-                self.imm.unwrap()
+                self.imm.unwrap(),
+            )),
+            DisplayFormat::RdRs1Rs2 => f.write_fmt(format_args!(
+                "{} {}, {}, {}",
+                self.opcode,
+                self.rd.unwrap(),
+                self.rs1.unwrap(),
+                self.rs2.unwrap(),
             )),
             DisplayFormat::Rs2ImmOfRs1 => f.write_fmt(format_args!(
                 "{} {}, {}({})",
                 self.opcode,
                 self.rs2.unwrap(),
                 self.imm.unwrap(),
-                self.rs1.unwrap()
+                self.rs1.unwrap(),
             )),
         }
     }
